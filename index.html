@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <title>Simple To-Do List</title>
 
-  <!-- Link to CSS file -->
+  <!-- Main styles and app install settings -->
   <link rel="stylesheet" href="style.css" />
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" href="icons/icon-180.png" />
@@ -18,6 +18,7 @@
   <div class="app-container">
     <h1>My To-Do List</h1>
 
+    <!-- Task input form -->
     <div class="input-area">
       <input 
         type="text" 
@@ -28,6 +29,7 @@
       <button id="addTaskButton">Add Task</button>
     </div>
 
+    <!-- Filter and cleanup controls -->
     <div class="toolbar">
       <div class="filters" aria-label="Task filters">
         <button class="filter-button active" data-filter="all">All</button>
@@ -38,12 +40,13 @@
       <button id="clearCompletedButton">Clear Completed</button>
     </div>
 
+    <!-- Tasks are added here by JavaScript -->
     <ul id="taskList"></ul>
 
     <p id="taskSummary">No tasks yet.</p>
   </div>
 
-  <!-- Link to JavaScript file -->
+  <!-- Main app logic -->
   <script src="script.js"></script>
 </body>
 </html>

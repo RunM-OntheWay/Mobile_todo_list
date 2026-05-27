@@ -1,4 +1,6 @@
 const CACHE_NAME = "todo-list-v1";
+
+// Files saved for offline use.
 const APP_FILES = [
   "./",
   "./index.html",
@@ -11,6 +13,7 @@ const APP_FILES = [
 ];
 
 self.addEventListener("install", function(event) {
+  // Store the app files when the service worker installs.
   event.waitUntil(
     caches.open(CACHE_NAME).then(function(cache) {
       return cache.addAll(APP_FILES);
@@ -19,6 +22,7 @@ self.addEventListener("install", function(event) {
 });
 
 self.addEventListener("activate", function(event) {
+  // Remove older caches after an app update.
   event.waitUntil(
     caches.keys().then(function(cacheNames) {
       return Promise.all(
@@ -33,6 +37,7 @@ self.addEventListener("activate", function(event) {
 });
 
 self.addEventListener("fetch", function(event) {
+  // Use cached files first, then fall back to the network.
   event.respondWith(
     caches.match(event.request).then(function(cachedResponse) {
       return cachedResponse || fetch(event.request);
