@@ -9,6 +9,7 @@ const filterButtons = document.querySelectorAll(".filter-button");
 let tasks = loadTasks();
 let currentFilter = "all";
 
+// Register the service worker so the app can work offline after hosting.
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", function() {
     navigator.serviceWorker.register("sw.js").catch(function(error) {
@@ -28,6 +29,7 @@ taskInput.addEventListener("keydown", function(event) {
 });
 
 clearCompletedButton.addEventListener("click", function() {
+  // Keep only tasks that are not completed.
   tasks = tasks.filter(function(task) {
     return !task.completed;
   });
@@ -37,6 +39,7 @@ clearCompletedButton.addEventListener("click", function() {
 
 filterButtons.forEach(function(button) {
   button.addEventListener("click", function() {
+    // Store the selected filter and update the active button style.
     currentFilter = button.dataset.filter;
 
     filterButtons.forEach(function(filterButton) {
@@ -74,6 +77,7 @@ function renderTasks() {
   taskList.innerHTML = "";
 
   const visibleTasks = tasks.filter(function(task) {
+    // Only show tasks that match the selected filter.
     if (currentFilter === "active") {
       return !task.completed;
     }
@@ -159,6 +163,7 @@ function renderTasks() {
 }
 
 function updateSummary() {
+  // Show a quick count below the list.
   const activeCount = tasks.filter(function(task) {
     return !task.completed;
   }).length;
@@ -175,11 +180,13 @@ function updateSummary() {
 }
 
 function saveAndRender() {
+  // Save tasks in this browser, then redraw the list.
   localStorage.setItem("tasks", JSON.stringify(tasks));
   renderTasks();
 }
 
 function loadTasks() {
+  // Load saved tasks when the page opens.
   const savedTasks = localStorage.getItem("tasks");
 
   if (!savedTasks) {
